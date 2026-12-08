@@ -7,7 +7,7 @@
 <style>
   :root {
     --imagen-principal: url("./fondo-index.jpeg");
-    --color-papel: #E6E5E5;
+    --color-papel: #E8DED2;
     --texto-dark: #37352f;
     --texto-muted: #66635d;
   }
@@ -24,7 +24,7 @@
   }
   body {
     font-family: "Avenir Next", Avenir, "Segoe UI", Helvetica, Arial, sans-serif;
-    background: #e5e5e5;
+    background: #E8DED2;
     color: var(--texto-dark);
     display: flex;
     justify-content: center;
@@ -296,24 +296,17 @@
   }
 
 
-/* INTRO L’ART À DEMEURE — capa de pantalla completa */
-body.intro-activa { overflow: hidden; }
-body.intro-activa .encabezado-marca .logo-proyecto { opacity: 0; }
-#introGalerie {
-  position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh;
-  object-fit: cover; object-position: center; background: #d0d0cf;
-  z-index: 99999; display: block; opacity: 1; border: 0;
-}
-@media (prefers-reduced-motion: reduce) { #introGalerie { display:none !important; } body.intro-activa .encabezado-marca .logo-proyecto {opacity:1;} }
-
+body.intro-activa { overflow:hidden; }
+#introGalerie { position:fixed; inset:0; width:100%; height:100%; object-fit:cover; background:#E8DED2; z-index:99999; }
+@media(prefers-reduced-motion:reduce){#introGalerie{display:none}}
 </style>
 </head>
-<body ontouchstart="" class="intro-activa">
+<body ontouchstart="">
 <div class="lienzo-a4">
   <section class="hoja">
     <div class="contenido-scroll">
       <div class="encabezado-marca">
-        <img src="./assets/logo.png" alt="L’Art à Demeure" class="logo-proyecto">
+        <img src="./assets/logo-chez-vous.png" alt="L’Art à Demeure" class="logo-proyecto">
       </div>
       <div class="cabecera-galeria">
         <h1>Galerie des Artistes</h1>
@@ -374,46 +367,7 @@ body.intro-activa .encabezado-marca .logo-proyecto { opacity: 0; }
 </div>
 
 
-<!-- Intro a pantalla completa: la figura se reduce hasta su lugar en el logo original -->
-<video id="introGalerie" autoplay muted playsinline webkit-playsinline preload="auto" poster="./assets/intro/intro-galerie-poster-ecran-complet.jpg" aria-hidden="true">
-  <source src="./assets/intro/intro-galerie-ecran-complet.mp4" type="video/mp4">
-</video>
+<video id="introGalerie" muted playsinline preload="auto" aria-hidden="true" style="display:none"><source src="./assets/intro/intro-qr-7s.mp4" type="video/mp4"></video>
 <script>
-(() => {
-  const video = document.getElementById('introGalerie');
-  const body = document.body;
-  const logo = document.querySelector('.logo-proyecto');
-  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let finished = false;
-  function showPage() {
-    if (finished) return; finished = true;
-    if (logo) logo.style.opacity = '1';
-    body.classList.remove('intro-activa');
-    if (video) video.remove();
-  }
-  if (!video || !logo || reduce) { showPage(); return; }
-  const start = video.play();
-  if (start && typeof start.catch === 'function') start.catch(showPage);
-  video.addEventListener('error', showPage, {once:true});
-  video.addEventListener('ended', () => {
-    const r = logo.getBoundingClientRect();
-    const w = r.width * 0.378;
-    const h = r.height;
-    const left = r.left;
-    const top = r.top;
-    const anim = video.animate([
-      { left:'0px', top:'0px', width:'100vw', height:'100vh', opacity:1, borderRadius:'0px' },
-      { left:left+'px', top:top+'px', width:w+'px', height:h+'px', opacity:1, borderRadius:'0px', offset:0.82 },
-      { left:left+'px', top:top+'px', width:w+'px', height:h+'px', opacity:0, borderRadius:'0px' }
-    ], { duration:850, easing:'cubic-bezier(.22,.75,.22,1)', fill:'forwards' });
-    logo.style.transition = 'opacity 300ms ease';
-    setTimeout(() => { logo.style.opacity = '1'; }, 560);
-    anim.finished.then(showPage).catch(showPage);
-  }, {once:true});
-  // Respaldo: no dejar la portada bloqueada si un navegador no dispara ended.
-  setTimeout(showPage, 7000);
-})();
-</script>
-
-</body>
-</html>
+(()=>{const v=document.querySelector('#introGalerie'), l=document.querySelector('.logo-proyecto');let done=false;function finish(){if(done)return;done=true;v.remove();document.body.classList.remove('intro-activa');}if(matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return;}v.muted=true;v.style.display='block';document.body.classList.add('intro-activa');v.addEventListener('error',finish);v.addEventListener('ended',()=>{const r=l.getBoundingClientRect();const a=v.animate([{opacity:1,transform:'translate(0,0) scale(1)'},{opacity:0,transform:`translate(${r.left+r.width/2-innerWidth/2}px,${r.top+r.height/2-innerHeight/2}px) scale(${Math.min(1,r.width/innerWidth)})`}],{duration:2000,easing:'ease-in-out',fill:'forwards'});a.onfinish=finish;});v.play().catch(finish);setTimeout(finish,10000);})();
+</script></body></html>
