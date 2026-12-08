@@ -1,3 +1,5 @@
+
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -331,6 +333,32 @@
       grid-template-columns: 1fr;
     }
   }
+
+/* Intro de bienvenida: ocupa exactamente el espacio del membrete */
+.encabezado-marca {
+  position: relative;
+  overflow: hidden;
+}
+.intro-video {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  background: #E6E5E5;
+  opacity: 1;
+  transition: opacity 650ms ease;
+}
+.intro-video.intro-terminada {
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro-video { display: none !important; }
+}
+
 </style>
 </head>
 <body ontouchstart="">
@@ -339,8 +367,20 @@
   <section class="hoja">
     <div class="contenido-scroll">
 
-      <div class="encabezado-marca">
+      <div class="encabezado-marca" id="encabezadoMarca">
         <img src="./assets/logo.png" alt="L’Art à Demeure" class="logo-proyecto">
+        <video
+          class="intro-video"
+          id="introGalerie"
+          muted
+          playsinline
+          webkit-playsinline
+          autoplay
+          preload="auto"
+          poster="./assets/intro-galerie-poster.jpg"
+          aria-label="Introduction animée de L’Art à Demeure">
+          <source src="./assets/intro-galerie-final.mp4" type="video/mp4">
+        </video>
       </div>
 
       <div class="cabecera-galeria">
@@ -410,6 +450,47 @@
   </section>
 </div>
 
+
+<script>
+(function () {
+  const video = document.getElementById('introGalerie');
+  if (!video) return;
+
+  const cleSession = 'lartademeure-intro-vue';
+  let dejaVue = false;
+  try { dejaVue = sessionStorage.getItem(cleSession) === 'oui'; } catch (e) {}
+
+  const movimientoReducido = window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function retirerIntro() {
+    video.classList.add('intro-terminada');
+    window.setTimeout(function () {
+      video.pause();
+      video.remove();
+    }, 750);
+  }
+
+  if (dejaVue || movimientoReducido) {
+    video.remove();
+    return;
+  }
+
+  video.addEventListener('ended', function () {
+    try { sessionStorage.setItem(cleSession, 'oui'); } catch (e) {}
+    retirarIntro();
+  }, { once: true });
+
+  video.addEventListener('error', retirarIntro, { once: true });
+
+  const intento = video.play();
+  if (intento && typeof intento.catch === 'function') {
+    intento.catch(function () {
+      retirarIntro();
+    });
+  }
+})();
+</script>
+
 </body>
 </html>
-
