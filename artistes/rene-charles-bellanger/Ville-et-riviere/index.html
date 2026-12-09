@@ -436,6 +436,24 @@ body {
     .galeria { gap: 7px; }
     .tarjeta-obra img { height: 110px; }
 }
+
+.retour-galerie {
+    position: absolute;
+    bottom: 13px;
+    left: 16px;
+    z-index: 10;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    font-size: 0.78rem;
+    color: var(--texto-muted);
+    text-decoration: none;
+}
+.retour-galerie:hover, .retour-galerie:focus-visible { text-decoration: underline; }
+@media (max-width: 600px) {
+    .retour-galerie { left: 10px; bottom: 8px; min-height: 46px; font-size: 0.72rem; }
+}
+
 </style>
 </head>
 
@@ -446,8 +464,10 @@ body {
         <div class="contenido-scroll">
 
             <div class="encabezado-marca">
-                <img src="../../../assets/logo.png"
-                     alt="L'Art à Demeure" class="logo-proyecto">
+                <a href="../../../" aria-label="Retour à la galerie">
+                    <img src="../../../assets/logo.png"
+                         alt="L'Art à Demeure" class="logo-proyecto">
+                </a>
             </div>
 
             <div class="presentacion-principal">
@@ -494,6 +514,7 @@ body {
             </div>
         </div>
 
+        <a class="retour-galerie" href="../../../">← Retour à la galerie</a>
         <div class="navegacion">
             <span class="indicador">01 / 02</span>
             <button class="btn-flecha" onclick="cambiarPagina(2)"
@@ -632,6 +653,7 @@ body {
             </div>
         </div>
 
+        <a class="retour-galerie" href="../../../">← Retour à la galerie</a>
         <div class="navegacion">
             <span class="indicador">02 / 02</span>
             <button class="btn-flecha" onclick="cambiarPagina(1)"
