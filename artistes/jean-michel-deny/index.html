@@ -339,6 +339,19 @@
       grid-template-columns: 1fr;
     }
   }
+  .bio-artista h3 { font-size: .94rem; font-weight: 600; margin: 14px 0 6px; }
+  .bio-artista p { margin-bottom: 10px; }
+  .sources { font-size: .78rem; color: var(--texto-muted); }
+  .sources summary { cursor: pointer; }
+  .sources a { color: inherit; overflow-wrap: anywhere; }
+  .documentaire { margin-top: 24px; }
+  .photo-documentaire { font: inherit; width: 100%; min-width: 0; }
+  .photo-documentaire .marco-cuadro img { object-fit: contain; }
+  #photoViewer { border: 0; background: #222; color: white; padding: 14px; margin: auto; max-width: 94vw; max-height: 94vh; }
+  #photoViewer::backdrop { background: rgba(0,0,0,.85); }
+  #photoViewer img { display: block; max-width: 86vw; max-height: 76vh; object-fit: contain; margin: auto; }
+  #photoViewer figcaption { text-align: center; padding: 10px; }
+  #photoViewer button { display: block; margin: 0 0 8px auto; padding: 6px 12px; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -357,12 +370,21 @@
 
       <div class="cabecera-artista">
         <h1>Jean-Michel Deny</h1>
-        <div class="fechas">Né en 1950</div>
+        <div class="fechas">Né en 1950 — Peintre, dessinateur et écrivain</div>
       </div>
 
-      <p class="bio-artista">
-        Jean-Michel Deny développe un univers singulier à travers le dessin, la peinture et l’écriture, privilégiant notamment les techniques mixtes sur papier. Sélectionnez une œuvre ci-dessous pour consulter sa fiche complète.
-      </p>
+      <div class="bio-artista">
+        <h3>Parcours artistique</h3>
+        <p>Né en 1950 en région parisienne, Jean-Michel Deny développe son activité artistique en Rhône-Alpes. En 1986, il quitte sa vie professionnelle pour se consacrer à la création.</p>
+        <p>Son œuvre se distingue par une approche personnelle du dessin, associant l’encre, l’acrylique, le collage et les crayons aquarellables. Le papier et les formats intimistes constituent les supports privilégiés de ses recherches.</p>
+        <h3>Un dialogue entre peinture et littérature</h3>
+        <p>Son univers mêle poésie, humour, observation de la nature et réflexion sur la condition humaine. Les références littéraires et les détournements de l’histoire de l’art occupent une place essentielle dans sa démarche.</p>
+        <p>Après vingt-cinq années de recherche et quelque 1 200 dessins répertoriés, l’écriture devient, à partir de 2011, son principal moyen d’expression.</p>
+        <h3>Expositions et collections</h3>
+        <p>Représenté par des galeries à Paris, Lyon, Grenoble, Bordeaux, Nice et Aix-en-Provence, Jean-Michel Deny a intégré des collections privées en France, en Suisse, en Belgique et au Japon.</p>
+        <p><strong>2011</strong> — Exposition à l’Espace Aragon.<br><strong>2014</strong> — Catalogue <em>Soleil rouge</em>, Gal’Art.<br><strong>2017</strong> — <em>Loisirs, dessins et écrits</em>, rétrospective à la Galerie Alter-Art, réunissant des œuvres réalisées entre 1986 et 2011.</p>
+        <details class="sources"><summary>Sources documentaires</summary><p><a href="https://www.annemarielouvet.fr/pdf/catalogue-gal-art-2014-soleil-rouge.pdf#page=20" target="_blank" rel="noopener">Gal’Art, Soleil rouge, 2014, p. 39</a><br><a href="https://sites.google.com/site/alterartorg/expositions/2016-2017/jean-michel-deny" target="_blank" rel="noopener">Galerie Alter-Art, Loisirs, 2017</a><br><a href="https://www.gazette-drouot.com/lots/27000115-jean-michel-deny-ne-en-" target="_blank" rel="noopener">Gazette Drouot — Jean-Michel Deny</a></p></details>
+      </div>
 
       <h2 class="subtitulo-obras">Œuvres de la collection</h2>
 
@@ -389,12 +411,35 @@
         </a>
 
       </div>
+      <h2 class="subtitulo-obras documentaire">Galerie documentaire</h2>
+      <div class="galeria-obras">
+        <button type="button" class="tarjeta-cuadro photo-documentaire" data-photo="./Fragment-architectural/galeria2.JPG" data-caption="Jean-Michel Deny dans son atelier">
+          <span class="marco-cuadro"><img src="./Fragment-architectural/galeria2.JPG" alt="Jean-Michel Deny dans son atelier" loading="lazy"></span>
+          <span class="info-cuadro"><strong>Jean-Michel Deny dans son atelier</strong><span>Agrandir</span></span>
+        </button>
+        <button type="button" class="tarjeta-cuadro photo-documentaire" data-photo="./Fragment-architectural/galeria3.JPG" data-caption="Les ruines de l’Abbaye">
+          <span class="marco-cuadro"><img src="./Fragment-architectural/galeria3.JPG" alt="Les ruines de l’Abbaye" loading="lazy"></span>
+          <span class="info-cuadro"><strong>Les ruines de l’Abbaye</strong><span>Agrandir</span></span>
+        </button>
+      </div>
 
     </div>
   </section>
 </div>
 
+<dialog id="photoViewer" aria-label="Photographie agrandie"><button type="button" id="closePhoto">Fermer ×</button><figure><img id="largePhoto" alt=""><figcaption id="photoCaption"></figcaption></figure></dialog>
 <script>
+  const viewer = document.getElementById('photoViewer');
+  document.querySelectorAll('.photo-documentaire').forEach(button => button.addEventListener('click', () => {
+    const img = document.getElementById('largePhoto');
+    img.src = button.dataset.photo;
+    img.alt = button.dataset.caption;
+    document.getElementById('photoCaption').textContent = button.dataset.caption;
+    viewer.showModal();
+  }));
+  document.getElementById('closePhoto').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
+
   document.querySelectorAll('.tarjeta-cuadro').forEach(function(tarjeta) {
     tarjeta.addEventListener('touchstart', function() {
       this.classList.add('tocado');
@@ -412,3 +457,4 @@
 </script>
 </body>
 </html>
+
