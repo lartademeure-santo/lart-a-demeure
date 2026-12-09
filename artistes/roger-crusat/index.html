@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -468,6 +467,29 @@ body {
         height: 110px;
     }
 }
+
+.retour-galerie {
+    position: absolute;
+    bottom: 13px;
+    left: 16px;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    font-size: 0.78rem;
+    color: var(--texto-muted);
+    text-decoration: none;
+    z-index: 10;
+}
+.retour-galerie:hover { text-decoration: underline; }
+@media (max-width: 600px) {
+    .retour-galerie {
+        bottom: 8px;
+        left: 10px;
+        min-height: 46px;
+        font-size: 0.72rem;
+        max-width: calc(100% - 135px);
+    }
+}
 </style>
 </head>
 
@@ -479,9 +501,9 @@ body {
         <div class="contenido-scroll">
 
             <div class="encabezado-marca">
-                <img src="../../assets/logo.png"
+                <a href="../../" aria-label="Retour à la galerie"><img src="../../assets/logo.png"
                      alt="L'Art à Demeure"
-                     class="logo-proyecto">
+                     class="logo-proyecto"></a>
             </div>
 
             <div class="presentacion-principal">
@@ -532,6 +554,7 @@ body {
             </div>
         </div>
 
+        <a class="retour-galerie" href="../../">← Retour à la galerie</a>
         <div class="navegacion">
             <span class="indicador">01 / 02</span>
             <button class="btn-flecha"
@@ -660,6 +683,7 @@ body {
             </div>
         </div>
 
+        <a class="retour-galerie" href="../../">← Retour à la galerie</a>
         <div class="navegacion">
             <span class="indicador">02 / 02</span>
             <button class="btn-flecha"
@@ -725,4 +749,5 @@ document.addEventListener("keydown", function(event) {
 
 </body>
 </html>
+
 
