@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jean-Michel Deny — L’Art à Demeure</title>
+
+<style>
+  :root {
+    --imagen-principal: url("../../fondo-index.jpeg");
+    --color-papel: #E6E5E5;
+    --texto-dark: #37352f;
+    --texto-muted: #66635d;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: "Avenir Next", Avenir, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: #e5e5e5;
+    color: var(--texto-dark);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .lienzo-a4 {
+    width: 100%;
+    max-width: 750px;
+    aspect-ratio: 1 / 1.4142;
+    position: relative;
+    overflow: hidden;
+    background-image: var(--imagen-principal);
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.35);
+  }
+
+  .hoja {
+    position: absolute;
+    z-index: 2;
+    width: 75%;
+    height: 85%;
+    top: 7.5%;
+    left: 12.5%;
+    background: linear-gradient(225deg, transparent 42px, var(--color-papel) 42px);
+    padding: 44px 30px 40px;
+    display: flex;
+    flex-direction: column;
+    box-shadow:
+      -1px 1px 0 rgba(255,255,255,0.6) inset,
+      20px 30px 45px rgba(0,0,0,0.40),
+      5px 10px 20px rgba(0,0,0,0.20);
+    border-right: 1.5px solid rgba(0,0,0,0.12);
+    border-bottom: 2px solid rgba(0,0,0,0.15);
+    min-width: 0;
+  }
+
+  .hoja::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 42px;
+    height: 42px;
+    background: linear-gradient(225deg, transparent 50%, #fff 50%);
+    box-shadow: -5px 5px 8px rgba(0,0,0,0.18);
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  .contenido-scroll {
+    position: relative;
+    z-index: 1;
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+    width: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    padding: 0 6px 14px 2px;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+
+  .barra-retorno {
+    margin-bottom: 14px;
+  }
+
+  .btn-volver {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    font-size: 0.76rem;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--texto-muted);
+    padding: 5px 10px;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.45);
+    border: 1px solid rgba(0,0,0,0.08);
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .btn-volver:hover {
+    background: rgba(255,255,255,0.85);
+    color: var(--texto-dark);
+  }
+
+  .encabezado-marca {
+    width: 100%;
+    margin: 0 auto 16px;
+    text-align: center;
+  }
+
+  .logo-proyecto {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto;
+  }
+
+  .cabecera-artista {
+    text-align: center;
+    margin-bottom: 18px;
+    border-bottom: 1px solid rgba(0,0,0,0.13);
+    padding-bottom: 14px;
+  }
+
+  .cabecera-artista h1 {
+    font-family: Baskerville, "Palatino Linotype", Georgia, serif;
+    font-size: 1.45rem;
+    font-weight: 400;
+    color: #26251f;
+    letter-spacing: 0.4px;
+  }
+
+  .cabecera-artista .fechas {
+    font-size: 0.75rem;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--texto-muted);
+    margin-top: 4px;
+  }
+
+  .bio-artista {
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: #34332f;
+    text-align: left;
+    margin-bottom: 22px;
+  }
+
+  .subtitulo-obras {
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: #282722;
+    border-bottom: 1px solid rgba(0,0,0,0.13);
+    padding-bottom: 6px;
+    margin-bottom: 15px;
+  }
+
+  .galeria-obras {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+  }
+
+  .tarjeta-cuadro {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    background: linear-gradient(145deg, #f2f1ef, #e2e0dc);
+    border-top: 1.5px solid rgba(255, 255, 255, 0.95);
+    border-left: 1.5px solid rgba(255, 255, 255, 0.85);
+    border-right: 1.5px solid rgba(0, 0, 0, 0.16);
+    border-bottom: 2px solid rgba(0, 0, 0, 0.22);
+    border-radius: 6px;
+    padding: 7px 7px 0 7px;
+    box-shadow:
+      4px 5px 10px rgba(0, 0, 0, 0.18),
+      -2px -2px 6px rgba(255, 255, 255, 0.75);
+    transition:
+      transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 0.14s ease,
+      background 0.14s ease,
+      border-color 0.14s ease;
+    user-select: none;
+    cursor: pointer;
+  }
+
+  .tarjeta-cuadro::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 5px;
+    pointer-events: none;
+    box-shadow: inset 0 0 0 rgba(0,0,0,0);
+    transition: box-shadow 0.14s ease, background-color 0.14s ease;
+    z-index: 4;
+  }
+
+  .tarjeta-cuadro:hover,
+  .tarjeta-cuadro:active,
+  .tarjeta-cuadro.tocado {
+    background: linear-gradient(145deg, #d5d3ce, #e4e2de);
+    border-top: 1.5px solid rgba(0, 0, 0, 0.24);
+    border-left: 1.5px solid rgba(0, 0, 0, 0.20);
+    border-right: 1.5px solid rgba(255, 255, 255, 0.75);
+    border-bottom: 1.5px solid rgba(255, 255, 255, 0.85);
+    transform: translateY(3px) scale(0.982);
+    box-shadow:
+      0 1px 1px rgba(255, 255, 255, 0.5),
+      inset 4px 5px 10px rgba(0, 0, 0, 0.28),
+      inset -3px -3px 7px rgba(255, 255, 255, 0.65);
+  }
+
+  .tarjeta-cuadro:hover::after,
+  .tarjeta-cuadro:active::after,
+  .tarjeta-cuadro.tocado::after {
+    background-color: rgba(0, 0, 0, 0.04);
+    box-shadow:
+      inset 4px 5px 12px rgba(0, 0, 0, 0.30),
+      inset -2px -2px 5px rgba(255, 255, 255, 0.45);
+  }
+
+  .marco-cuadro {
+    width: 100%;
+    height: 170px;
+    background: #dad7d2;
+    border-radius: 3px;
+    border: 1px solid rgba(0, 0, 0, 0.14);
+    box-shadow: inset 1px 1px 4px rgba(0, 0, 0, 0.18);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .marco-cuadro img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.16s ease, filter 0.16s ease;
+  }
+
+  .tarjeta-cuadro:hover .marco-cuadro img,
+  .tarjeta-cuadro:active .marco-cuadro img,
+  .tarjeta-cuadro.tocado .marco-cuadro img {
+    transform: scale(0.975);
+    filter: brightness(0.93) contrast(1.03);
+  }
+
+  .info-cuadro {
+    padding: 10px 6px 12px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .info-cuadro strong {
+    font-family: Baskerville, "Palatino Linotype", Georgia, serif;
+    font-style: italic;
+    font-size: 0.96rem;
+    font-weight: 400;
+    color: #26251f;
+  }
+
+  .info-cuadro span {
+    font-size: 0.68rem;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--texto-muted);
+  }
+
+  @media (max-width: 600px) {
+    body {
+      display: block;
+      padding: 8px;
+      min-height: 100vh;
+    }
+
+    .lienzo-a4 {
+      width: 100%;
+      min-height: calc(100vh - 16px);
+      height: calc(100vh - 16px);
+      aspect-ratio: auto;
+    }
+
+    .hoja {
+      width: 88%;
+      left: 6%;
+      height: 90%;
+      top: 5%;
+      padding: 36px 18px 30px;
+    }
+
+    .cabecera-artista h1 {
+      font-size: 1.25rem;
+    }
+
+    .galeria-obras {
+      gap: 12px;
+    }
+
+    .marco-cuadro {
+      height: 140px;
+    }
+  }
+
+  @media (max-width: 360px) {
+    .galeria-obras {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="lienzo-a4">
+  <section class="hoja">
+    <div class="contenido-scroll">
+
+      <div class="barra-retorno">
+        <a href="../../index.html" class="btn-volver">← Galerie des artistes</a>
+      </div>
+
+      <div class="encabezado-marca">
+        <a href="../../index.html"><img src="../../assets/logo.png" alt="L’Art à Demeure" class="logo-proyecto"></a>
+      </div>
+
+      <div class="cabecera-artista">
+        <h1>Jean-Michel Deny</h1>
+        <div class="fechas">Né en 1950</div>
+      </div>
+
+      <p class="bio-artista">
+        Jean-Michel Deny développe un univers singulier à travers le dessin, la peinture et l’écriture, privilégiant notamment les techniques mixtes sur papier. Sélectionnez une œuvre ci-dessous pour consulter sa fiche complète.
+      </p>
+
+      <h2 class="subtitulo-obras">Œuvres de la collection</h2>
+
+      <div class="galeria-obras">
+
+        <a href="./Coup-de-vent/index.html" class="tarjeta-cuadro">
+          <div class="marco-cuadro">
+            <img src="./Coup-de-vent/cuadro.jpeg" alt="Coup de vent — Jean-Michel Deny">
+          </div>
+          <div class="info-cuadro">
+            <strong>Coup de vent</strong>
+            <span>Consulter la fiche</span>
+          </div>
+        </a>
+
+        <a href="./Fragment-architectural/index.html" class="tarjeta-cuadro">
+          <div class="marco-cuadro">
+            <img src="./Fragment-architectural/cuadro.jpeg" alt="Fragment architectural — Jean-Michel Deny">
+          </div>
+          <div class="info-cuadro">
+            <strong>Fragment architectural</strong>
+            <span>Consulter la fiche</span>
+          </div>
+        </a>
+
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<script>
+  document.querySelectorAll('.tarjeta-cuadro').forEach(function(tarjeta) {
+    tarjeta.addEventListener('touchstart', function() {
+      this.classList.add('tocado');
+    }, { passive: true });
+
+    ['touchend', 'touchcancel', 'touchmove'].forEach(function(evento) {
+      tarjeta.addEventListener(evento, function() {
+        var el = this;
+        setTimeout(function() {
+          el.classList.remove('tocado');
+        }, 180);
+      }, { passive: true });
+    });
+  });
+</script>
+</body>
+</html>
