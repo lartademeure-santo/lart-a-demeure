@@ -7,7 +7,7 @@
 <style>
   :root {
     --imagen-principal: url("./fondo-index.jpeg");
-    --color-papel: #E8DED2;
+    --color-papel: #E6E5E5;
     --texto-dark: #37352f;
     --texto-muted: #66635d;
   }
@@ -24,7 +24,7 @@
   }
   body {
     font-family: "Avenir Next", Avenir, "Segoe UI", Helvetica, Arial, sans-serif;
-    background: #E8DED2;
+    background: #e5e5e5;
     color: var(--texto-dark);
     display: flex;
     justify-content: center;
@@ -296,21 +296,26 @@
   }
 
 
-body.intro-activa { overflow:hidden; }
-#introGalerie { position:fixed; inset:0; width:100%; height:100%; object-fit:contain; background:#E8DED2; z-index:99999; }
-@media(prefers-reduced-motion:reduce){#introGalerie{display:none}}
+/* INTRO L’ART À DEMEURE — capa de pantalla completa */
+body.intro-activa { overflow: hidden; }
+body.intro-activa .encabezado-marca .logo-proyecto { opacity: 0; }
+#introGalerie {
+  position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh;
+  object-fit: cover; object-position: center; background: #d0d0cf;
+  z-index: 99999; display: block; opacity: 1; border: 0;
+}
+@media (prefers-reduced-motion: reduce) { #introGalerie { display:none !important; } body.intro-activa .encabezado-marca .logo-proyecto {opacity:1;} }
 
-.encabezado-marca .logo-proyecto {width: 90%; max-width: 440px;}
-#introDame {position:fixed; z-index:100000; pointer-events:none; object-fit:contain; transform-origin:top left; opacity:0;}
-body.intro-activa .logo-proyecto {opacity:0;}
 </style>
-</head>
+<style>#transitionPaper{position:fixed;inset:0;background:#e6e5e5;z-index:9998;pointer-events:none}#transitionDame,#transitionText{position:fixed;z-index:9999;pointer-events:none;transform-origin:top left;display:block}body.transition-running .logo-proyecto{visibility:hidden}</style><style>
+#stage{position:fixed;inset:0;z-index:9997;background:#e6e5e5;display:grid;place-items:center;pointer-events:none}#scene{position:relative;width:min(100vw,133.7vh);aspect-ratio:1071/801;overflow:hidden}#scene img{position:absolute;display:block}#room{width:100%;height:100%}#phone{width:33%;right:0;bottom:0;transform-origin:bottom right}#qr{width:10%;left:81%;top:70%;border:3px solid #e6e5e5}#holo{position:absolute;left:27%;top:0%;width:42%;height:76%;pointer-events:none;overflow:visible}#holo::before{content:"";position:absolute;left:75%;top:65%;width:70%;height:52%;background:radial-gradient(ellipse,rgba(250,248,241,.65),transparent 72%);transform:rotate(38deg);opacity:var(--glow,0);pointer-events:none}#holo img{width:100%;height:100%;object-fit:contain;mix-blend-mode:normal;mask-image:radial-gradient(ellipse at center,black 48%,transparent 76%);-webkit-mask-image:radial-gradient(ellipse at center,black 48%,transparent 76%);transform-origin:50% 50%}#transitionDame{z-index:9998}#transitionText{z-index:9999}#skipIntro{position:fixed;right:14px;bottom:14px;z-index:10000;border:1px solid #aaa;background:#e6e5e5;color:#444;padding:8px 14px;border-radius:4px}body.transition-running{overflow:hidden}
+</style></head>
 <body ontouchstart="">
 <div class="lienzo-a4">
   <section class="hoja">
     <div class="contenido-scroll">
       <div class="encabezado-marca">
-        <img src="./assets/logo-chez-vous.png" alt="L’Art à Demeure" class="logo-proyecto">
+        <img src="./assets/logo.png" alt="L’Art à Demeure" class="logo-proyecto" width="1540" height="672">
       </div>
       <div class="cabecera-galeria">
         <h1>Galerie des Artistes</h1>
@@ -371,7 +376,6 @@ body.intro-activa .logo-proyecto {opacity:0;}
 </div>
 
 
-<video id="introGalerie" muted playsinline preload="auto" aria-hidden="true" style="display:none"><source src="./assets/intro/intro-qr-7s.mp4" type="video/mp4"></video>
+<style>#stage video{width:100%;height:100%;object-fit:contain;display:block}#scene{width:min(100vw,134.08vh);aspect-ratio:960/716}#transitionDame,#transitionText{opacity:0}</style>
 <script>
-(()=>{const v=document.querySelector('#introGalerie'),l=document.querySelector('.logo-proyecto');const key='lad-intro-integrada-v1';let done=false,dame,timer;function finish(){if(done)return;done=true;clearTimeout(timer);v.remove();if(dame)dame.remove();document.body.classList.remove('intro-activa');l.style.opacity='';}try{if(sessionStorage.getItem(key)==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return;}}catch(e){}const preload=new Image();preload.src='./assets/intro/dame.png';v.muted=true;v.style.display='block';document.body.classList.add('intro-activa');v.addEventListener('ended',()=>{if(done)return;const r=l.getBoundingClientRect(),w=Math.min(innerWidth,innerHeight*4/3),h=w*.75,x=(innerWidth-w)/2,y=(innerHeight-h)/2+w*150/960;dame=preload;dame.id='introDame';dame.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${w*672/1540}px;opacity:1`;document.body.appendChild(dame);v.animate([{opacity:1},{opacity:0}],{duration:1700,fill:'forwards'});const opt={duration:2400,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'};dame.animate([{transform:'none'},{transform:`translate(${r.left-x}px,${r.top-y}px) scale(${r.width/w})`}],opt).onfinish=()=>{l.style.opacity='1';dame.animate([{opacity:1},{opacity:0}],{duration:600,fill:'forwards'}).onfinish=finish;};try{sessionStorage.setItem(key,'1')}catch(e){}},{once:true});v.addEventListener('error',finish);v.play().catch(finish);timer=setTimeout(finish,14000);})();
-</script></body></html>
+(async()=>{const logo=document.querySelector('.logo-proyecto'),demo=location.pathname.endsWith('preview.html'),key='lad-integre-v2';try{if(!demo&&(sessionStorage.getItem(key)||matchMedia('(prefers-reduced-motion: reduce)').matches))return}catch(e){}const stage=document.createElement('div');stage.id='stage';stage.innerHTML='<div id="scene"><video muted playsinline preload="auto" src="assets/intro/intro.mp4"></video></div>';const video=stage.querySelector('video'),scene=stage.querySelector('#scene'),dame=new Image(),letters=new Image();dame.src='assets/intro/dame.png';letters.src='assets/intro/lettres.png';dame.id='transitionDame';letters.id='transitionText';const skip=document.createElement('button');skip.id='skipIntro';skip.textContent='Passer';let done=false;function finish(){if(done)return;done=true;video.pause();[stage,dame,letters,skip].forEach(e=>e.remove());document.body.classList.remove('transition-running');try{sessionStorage.setItem(key,'1')}catch(e){}}try{await Promise.all([logo,dame,letters].map(i=>i.decode()))}catch(e){return}document.body.classList.add('transition-running');document.body.append(stage,dame,letters,skip);skip.onclick=finish;video.muted=true;video.onerror=finish;try{await video.play()}catch(e){finish();return}let start;const s=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)},mix=(a,b,u)=>a+(b-a)*u;function tick(now){if(done)return;if(start===undefined)start=now;let t=(now-start)/1000,r=logo.getBoundingClientRect(),b=scene.getBoundingClientRect(),u=s((t-9)/1.4),v=s((t-10.4)/2.1),w0=b.width*1.65,w1=Math.min(innerWidth*.92,innerHeight*.95*1540/672,850),w=mix(mix(w0,w1,u),r.width,v),x0=b.left+b.width*.08,y0=b.top+b.height*.02,x1=(innerWidth-w1)/2+w1*.25,y1=(innerHeight-w1*672/1540)/2;dame.style.cssText=`width:${w}px;height:${w*672/1540}px;left:${mix(mix(x0,x1,u),r.left,v)}px;top:${mix(mix(y0,y1,u),r.top,v)}px;opacity:${s((t-9)/1.4)}`;stage.style.opacity=1-u;letters.style.cssText=`width:${r.width}px;height:${r.height}px;left:${r.left}px;top:${r.top}px;opacity:${s((t-12.5)/.5)}`;if(t<13)requestAnimationFrame(tick);else finish()}requestAnimationFrame(tick);setTimeout(finish,16000)})();</script></body></html>
