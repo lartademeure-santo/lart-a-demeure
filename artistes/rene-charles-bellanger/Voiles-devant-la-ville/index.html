@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Voiles devant la ville — René Charles Bellanger</title>
+<style>
+:root {
+    --imagen-principal: url("./fondo-index.jpg");
+    --color-papel: #E6E5E5;
+    --texto-dark: #37352f;
+    --texto-muted: #66635d;
+    --borde: #edeef0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: "Avenir Next", Avenir, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: #e5e5e5;
+    color: var(--texto-dark);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    -webkit-font-smoothing: antialiased;
+}
+
+.lienzo-a4 {
+    width: 100%;
+    max-width: 750px;
+    aspect-ratio: 1 / 1.4142;
+    position: relative;
+    overflow: hidden;
+    background-image: var(--imagen-principal);
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.35);
+}
+
+.hoja {
+    position: absolute;
+    z-index: 2;
+    width: 75%;
+    height: 85%;
+    top: 7.5%;
+    left: 12.5%;
+    background: linear-gradient(225deg, transparent 42px, var(--color-papel) 42px);
+    padding: 48px 30px 78px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: -1px 1px 0 rgba(255,255,255,0.6) inset,
+                20px 30px 45px rgba(0,0,0,0.40),
+                5px 10px 20px rgba(0,0,0,0.20);
+    border-right: 1.5px solid rgba(0,0,0,0.12);
+    border-bottom: 2px solid rgba(0,0,0,0.15);
+    min-width: 0;
+}
+
+.hoja::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 42px;
+    height: 42px;
+    background: linear-gradient(225deg, transparent 50%, #fff 50%);
+    box-shadow: -5px 5px 8px rgba(0,0,0,0.18);
+    pointer-events: none;
+    z-index: 5;
+}
+
+#hoja1 { display: flex; }
+#hoja2 { display: none; }
+
+.contenido-scroll {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    width: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    padding: 0 5px 8px 0;
+    -webkit-overflow-scrolling: touch;
+}
+
+.encabezado-marca {
+    position: relative;
+    z-index: 2;
+    display: block;
+    width: 100%;
+    margin: 0 auto 30px;
+    text-align: center;
+}
+
+.logo-proyecto {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto;
+}
+
+/* TITRES */
+.cuerpo h2 {
+    font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 19px;
+    margin-bottom: 10px;
+    color: #282722;
+    border-bottom: 1px solid rgba(0,0,0,0.13);
+    padding-bottom: 7px;
+}
+
+.cuerpo h2:first-child { margin-top: 0; }
+
+/* TEXTE GÉNÉRAL */
+.cuerpo p, .cuerpo li {
+    font-size: 0.95rem;
+    line-height: 1.65;
+    font-weight: 400;
+    color: #34332f;
+    text-align: left;
+    margin-bottom: 12px;
+}
+
+.cuerpo ul {
+    margin-left: 22px;
+    margin-bottom: 16px;
+}
+
+/* ŒUVRE PRINCIPALE */
+.presentacion-principal {
+    width: 100%;
+    min-width: 0;
+    text-align: center;
+    margin-bottom: 16px;
+    overflow: hidden;
+}
+
+.imagen-principal-obra {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: 220px;
+    margin: 0 auto;
+    object-fit: contain;
+    object-position: center;
+}
+
+.titulo-obra-principal {
+    font-family: Baskerville, "Palatino Linotype", Georgia, serif;
+    font-size: 1.2rem;
+    line-height: 1.4;
+    font-weight: 400;
+    letter-spacing: 0.25px;
+    margin-top: 10px;
+    color: #26251f;
+}
+
+.detalle-obra-principal {
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: #66635d;
+    margin-top: 7px;
+    letter-spacing: 1px;
+}
+
+.firma {
+    font-family: Baskerville, "Palatino Linotype", Georgia, serif;
+    font-size: 1.8rem;
+    font-style: italic;
+    text-align: right;
+    margin-top: 24px;
+    color: #55514a;
+}
+
+/* NAVIGATION */
+.navegacion {
+    position: absolute;
+    bottom: 13px;
+    right: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 10;
+}
+
+.btn-flecha {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.92);
+    border: 1px solid rgba(0,0,0,0.18);
+    border-radius: 50%;
+    font-size: 1.8rem;
+    color: #37352f;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.btn-flecha:hover {
+    background: #fff;
+    transform: scale(1.06);
+}
+
+.indicador {
+    font-size: 0.8rem;
+    color: #555;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+/* GALERIE */
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 13px;
+    width: 100%;
+}
+
+.tarjeta-obra {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    background: rgba(255,255,255,0.72);
+    border: 1px solid var(--borde);
+    border-radius: 4px;
+    text-decoration: none;
+    color: inherit;
+}
+
+.tarjeta-obra img {
+    display: block;
+    width: 100%;
+    height: 160px;
+    object-fit: contain;
+    background: transparent;
+}
+
+.tarjeta-obra img[onclick] {
+    cursor: zoom-in;
+}
+
+.info-obra {
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+}
+
+.info-obra strong {
+    font-size: 0.88rem;
+    line-height: 1.4;
+    font-weight: 600;
+}
+
+.info-obra span {
+    font-size: 0.78rem;
+    color: var(--texto-muted);
+    line-height: 1.5;
+}
+
+/* SOURCES */
+.sources {
+    font-size: 0.85rem !important;
+    line-height: 1.7 !important;
+    margin-top: 18px;
+}
+
+.sources a {
+    color: #45433e;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* IMAGE VIEWER */
+#visor-imagen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0,0,0,0.92);
+    align-items: center;
+    justify-content: center;
+    padding: 60px 25px 25px;
+}
+
+#visor-imagen.activo { display: flex; }
+
+#imagen-ampliada {
+    display: block;
+    max-width: 95%;
+    max-height: 90%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+}
+
+.btn-cerrar {
+    position: fixed;
+    top: 20px;
+    right: 24px;
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    color: #222;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    font-family: Arial, sans-serif;
+    font-size: 32px;
+    cursor: pointer;
+    z-index: 10001;
+}
+
+/* VERSION MOBILE */
+@media (max-width: 600px) {
+    body {
+        display: block;
+        padding: 8px;
+        min-height: 100vh;
+    }
+
+    .lienzo-a4 {
+        width: 100%;
+        min-height: calc(100vh - 16px);
+        height: calc(100vh - 16px);
+        aspect-ratio: auto;
+    }
+
+    .hoja {
+        width: 88%;
+        left: 6%;
+        height: 90%;
+        top: 5%;
+        padding: 42px 18px 72px;
+    }
+
+    .encabezado-marca {
+        margin-bottom: 10px;
+    }
+
+    .imagen-principal-obra {
+        height: 190px;
+    }
+
+    .titulo-obra-principal {
+        font-size: 1.15rem;
+    }
+
+    .detalle-obra-principal {
+        font-size: 0.78rem;
+        letter-spacing: 0.8px;
+    }
+
+    .cuerpo h2 {
+        font-size: 0.95rem;
+        margin-top: 18px;
+        margin-bottom: 10px;
+        letter-spacing: 0.8px;
+    }
+
+    .cuerpo p, .cuerpo li {
+        font-size: 1rem;
+        line-height: 1.65;
+        margin-bottom: 13px;
+    }
+
+    .cuerpo ul { margin-left: 20px; }
+
+    .firma { font-size: 1.55rem; }
+
+    .galeria { gap: 9px; }
+
+    .tarjeta-obra img { height: 125px; }
+
+    .info-obra {
+        padding: 8px;
+        gap: 5px;
+    }
+
+    .info-obra strong { font-size: 0.85rem; }
+
+    .info-obra span {
+        font-size: 0.75rem;
+        line-height: 1.45;
+    }
+
+    .sources {
+        font-size: 0.9rem !important;
+        line-height: 1.7 !important;
+    }
+
+    .indicador { font-size: 0.78rem; }
+
+    .navegacion {
+        right: 10px;
+        bottom: 8px;
+        gap: 8px;
+    }
+
+    .btn-flecha {
+        width: 46px;
+        height: 46px;
+        font-size: 1.65rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .hoja {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .cuerpo p, .cuerpo li { font-size: 0.95rem; }
+
+    .galeria { gap: 7px; }
+
+    .tarjeta-obra img { height: 110px; }
+}
+
+.retour-galerie {
+    position: absolute;
+    left: 16px;
+    bottom: 13px;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    font-size: 0.78rem;
+    color: var(--texto-muted);
+    text-decoration: none;
+    z-index: 10;
+}
+.retour-galerie:hover, .retour-galerie:focus-visible { text-decoration: underline; }
+@media (max-width: 600px) {
+    .retour-galerie { left: 10px; bottom: 8px; min-height: 46px; font-size: 0.72rem; }
+}
+.photo-carousel {position:relative;}
+.photo-track {display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;}
+.photo-track::-webkit-scrollbar {display:none;}
+.photo-slide {flex:0 0 100%;min-width:0;scroll-snap-align:start;}
+.photo-slide button {display:block;width:100%;border:0;background:transparent;cursor:zoom-in;}
+.photo-slide figcaption {font-size:.76rem;color:var(--texto-muted);padding:5px 0;}
+.photo-arrow {position:absolute;top:85px;width:34px;height:34px;border:1px solid #bbb;border-radius:50%;background:rgba(255,255,255,.92);color:#37352f;font-size:23px;cursor:pointer;}
+.photo-arrow.prev {left:2px;} .photo-arrow.next {right:2px;} .photo-arrow:disabled {opacity:.25;cursor:default;}
+.photo-dots {display:flex;justify-content:center;align-items:center;gap:8px;margin:5px 0;}
+.photo-dots button {width:24px;height:24px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;}
+.photo-dots button::after {content:'';width:7px;height:7px;border-radius:50%;background:#aaa;}
+.photo-dots button[aria-current=true]::after {background:#37352f;}
+.photo-count {font-size:.72rem;color:var(--texto-muted);}
+.artist-return {display:inline-block;font-size:.78rem;color:var(--texto-muted);margin-bottom:10px;}
+
+.note-documentaire { font-size: .88rem !important; line-height: 1.65; color: #55514a; margin: 10px 0 14px; }
+.mention-documentaire { font-size: .76rem !important; line-height: 1.55; color: #66635d !important; font-style: italic; border-top: 1px solid rgba(0,0,0,.13); padding-top: 10px; margin: 14px 0 18px; }
+.doc-intro {font-size:.9rem;line-height:1.6;margin:12px 0;} .doc-note {font-size:.78rem!important;font-style:italic;color:#66635d!important;margin:14px 0;line-height:1.5;} .tarjeta-obra button {border:0;background:transparent;width:100%;cursor:zoom-in;} </style>
+</head>
+<body>
+<div class="lienzo-a4">
+<section class="hoja" id="hoja1">
+<div class="contenido-scroll">
+<div class="encabezado-marca">
+<a aria-label="Retour à la galerie" href="../../../"><img alt="L'Art à Demeure" class="logo-proyecto" src="../../../assets/logo.png"/></a>
+</div>
+<a class="artist-return" href="../index.html">← René Charles Bellanger</a><div class="presentacion-principal">
+<div aria-label="Photographies de l’œuvre" class="photo-carousel"><div class="photo-track" tabindex="0"><figure class="photo-slide"><button type="button" onclick="abrirImagen(event,this.querySelector('img').src)"><img src="./cuadro.jpeg" alt="Vue générale" class="imagen-principal-obra"></button><figcaption>Vue générale</figcaption></figure><figure class="photo-slide"><button type="button" onclick="abrirImagen(event,this.querySelector('img').src)"><img src="./cuadro%201.jpeg" alt="Vue complémentaire 1" class="imagen-principal-obra"></button><figcaption>Vue complémentaire 1</figcaption></figure><figure class="photo-slide"><button type="button" onclick="abrirImagen(event,this.querySelector('img').src)"><img src="./cuadro%202.jpeg" alt="Vue complémentaire 2" class="imagen-principal-obra"></button><figcaption>Vue complémentaire 2</figcaption></figure><figure class="photo-slide"><button type="button" onclick="abrirImagen(event,this.querySelector('img').src)"><img src="./cuadro%203.jpeg" alt="Vue complémentaire 3" class="imagen-principal-obra"></button><figcaption>Vue complémentaire 3</figcaption></figure><figure class="photo-slide"><button type="button" onclick="abrirImagen(event,this.querySelector('img').src)"><img src="./cuadro%204.jpeg" alt="Vue complémentaire 4" class="imagen-principal-obra"></button><figcaption>Vue complémentaire 4</figcaption></figure></div><button aria-label="Photo précédente" class="photo-arrow prev" type="button">‹</button><button aria-label="Photo suivante" class="photo-arrow next" type="button">›</button><div class="photo-dots"><button aria-current="true" aria-label="Photo 1" type="button"></button><button aria-current="false" aria-label="Photo 2" type="button"></button><button aria-current="false" aria-label="Photo 3" type="button"></button><button aria-current="false" aria-label="Photo 4" type="button"></button><button aria-current="false" aria-label="Photo 5" type="button"></button><span aria-live="polite" class="photo-count">1 / 5</span></div></div>
+<div class="titulo-obra-principal">Voiles devant la ville</div>
+<div class="detalle-obra-principal">RENÉ CHARLES BELLANGER · DATE NON DOCUMENTÉE</div>
+</div>
+<div class="cuerpo">
+<h2>Présentation de l'œuvre</h2>
+<p>
+<strong>Voiles devant la ville</strong> est une peinture
+                    à l’huile sur carton mince de René Charles Bellanger.
+                    Le titre évoque la présence de voiles au premier plan
+                    d’un paysage urbain, et suggère une rencontre entre
+                    l’univers maritime et la silhouette de la ville.
+                    Cette lecture reste une interprétation du titre ;
+                    l’observation directe de l’image permet d’en préciser
+                    la composition.
+                </p>
+<p>
+                    L’œuvre n’est pas signée. Sa date d’exécution
+                    n’est pas documentée à ce jour.
+                </p>
+<h2>L'artiste</h2>
+<p>
+                    René Charles Bellanger (1895–1964) est un peintre français
+                    dont le parcours est étroitement lié à Dreux et à sa région.
+                    Il a consacré une part importante de son travail aux paysages,
+                    aux lieux et aux atmosphères qu’il observait au fil de sa vie.
+                    Sa pratique artistique s’est développée parallèlement à
+                    une activité professionnelle dans le domaine du machinisme
+                    agricole.
+                </p>
+<h2>Données techniques</h2>
+<ul>
+<li>Artiste : René Charles Bellanger (1895–1964)</li>
+<li>Titre : Voiles devant la ville</li>
+<li>Date : non documentée</li>
+<li>Technique : huile sur carton mince</li>
+<li>Dimensions : 41 × 33 cm</li>
+<li>Signature : non signée</li>
+</ul>
+<div class="firma">René Charles Bellanger</div>
+</div>
+</div>
+<a class="retour-galerie" href="../../../">← Retour à la galerie</a>
+<div class="navegacion">
+<span class="indicador">01 / 02</span>
+<button aria-label="Page suivante" class="btn-flecha" onclick="cambiarPagina(2)">→</button>
+</div>
+</section>
+<section class="hoja" id="hoja2">
+<div class="contenido-scroll">
+<div class="cuerpo">
+<h2>Formation et parcours artistique</h2>
+<p>
+                    Né à Angicourt, dans l’Oise, le 2 décembre 1895,
+                    René Bellanger découvre très jeune la peinture.
+                    En 1909, la rencontre avec le peintre Diogène Maillart,
+                    alors présent dans l’église du village, suscite son intérêt
+                    pour les arts. Il suit des cours du soir auprès de lui,
+                    tandis que ses parents l’orientent vers des études de
+                    dessin industriel.
+                </p>
+<p>
+                    Mobilisé en 1914, il continue à dessiner et à pratiquer
+                    la gravure pendant son service militaire. En 1919,
+                    alors qu’il se trouve en Rhénanie, il commence à peindre
+                    des paysages. Installé à Dreux en 1923, il travaille
+                    dans un atelier de machines agricoles avec son frère.
+                    Il rencontre ensuite le peintre paysagiste
+                    Pierre Eugène Montézin, qui l’encourage dans sa pratique.
+                </p>
+<p>
+                    En 1927, il devient membre de la Société des Artistes
+                    Indépendants. Il y côtoie notamment des artistes tels
+                    que Maximilien Luce et Paul Signac. Il peint régulièrement
+                    les paysages de Dreux et de ses environs, en particulier
+                    ceux de Chérisy, qu’il représente à différentes saisons.
+                    Il transforme même sa voiture en atelier mobile afin
+                    de peindre en plein air.
+                </p>
+<p>
+                    La destruction de son domicile et de ses ateliers lors
+                    des bombardements de 1944 marque une rupture dans son
+                    parcours. Après la guerre, sa peinture évolue vers une
+                    palette plus sombre, avec une influence évoquée de
+                    Maurice de Vlaminck. En 1963, il s’installe à Chartres,
+                    où il peint notamment la cathédrale. Il meurt à Paris
+                    le 5 décembre 1964.
+                </p>
+<h2>Expositions et distinctions</h2>
+<ul>
+<li>1927 : devient membre de la Société des Artistes Indépendants.</li>
+<li>1936 : médaille d’argent pour son œuvre <em>Boulevard de la Gare à Dreux</em> et des vues associées.</li>
+<li>1995 : exposition rétrospective à la Chapelle de l’Hôtel-Dieu de Dreux, du 28 octobre au 26 novembre.</li>
+<li>2010 : rétrospective au Musée d’Art et d’Histoire de Dreux.</li>
+</ul>
+<p>
+                    Une exposition de 114 toiles était préparée à Chartres
+                    pour avril 1964. Les éléments consultés ne permettent
+                    toutefois pas de confirmer qu’elle a effectivement eu lieu.
+                </p>
+<h2>Regards sur l’œuvre de l’artiste</h2>
+<p class="doc-intro">Pour mieux comprendre l’univers artistique de René Charles Bellanger, cette sélection présente quelques œuvres illustrant la diversité de ses sujets, de ses techniques et de sa sensibilité picturale.</p><div class="galeria"><div class="tarjeta-obra">
+<button onclick="abrirImagen(event,this.querySelector('img').src)" type="button"><img alt="Bouquet champêtre — René Charles Bellanger" src="./galeria%201.jpg"/></button>
+<div class="info-obra">
+<strong>Bouquet champêtre</strong>
+<span>René Charles Bellanger</span>
+<span>55 × 46 cm</span>
+<span>Huile sur carton fin marouflé sur panneau</span>
+</div>
+</div><div class="tarjeta-obra">
+<button onclick="abrirImagen(event,this.querySelector('img').src)" type="button"><img alt="Saint-Malo — René Charles Bellanger" src="./galeria%202.jpg"/></button>
+<div class="info-obra">
+<strong>Saint-Malo</strong>
+<span>René Charles Bellanger</span>
+<span>65 × 65 cm</span>
+<span>Huile sur panneau de bois</span>
+<a href="https://www.mutualart.com/Artwork/Saint-Malo/F90C54FE185D92B1" rel="noopener" target="_blank">Source documentaire</a></div>
+</div><div class="tarjeta-obra">
+<button onclick="abrirImagen(event,this.querySelector('img').src)" type="button"><img alt="Nature morte florale — René Charles Bellanger" src="./galeria%203.jpg"/></button>
+<div class="info-obra">
+<strong>Nature morte florale</strong>
+<span>René Charles Bellanger</span>
+<span>29,2 × 29,2 cm</span>
+<span>Huile sur toile</span>
+</div>
+</div></div><p class="doc-note">Les œuvres présentées dans cette rubrique ne font pas partie de notre collection privée. Elles sont reproduites à titre documentaire.</p>
+<p class="sources">
+<strong>SOURCES ET BIBLIOGRAPHIE</strong><br/><br/>
+<a href="https://mtaville.fr/28100/dreux/actualites/peintres-drouais-xxe-siecle-2-181333.php" rel="noopener" target="_blank">
+                        M Ta Ville — Peintres Drouais du XXe siècle, 2
+                    </a>
+<br/><br/>
+<a href="https://mudo.oise.fr/fileadmin/user_upload/Liste_des_doubles_pour_echange_-_Fevrier_2019.pdf" rel="noopener" target="_blank">
+                        MUDO — Catalogue des publications, référence à René Bellanger (1895–1964)
+                    </a>
+<br/><br/>
+                    Les informations techniques et les dimensions de l’œuvre
+                    proviennent des données de la collection.
+                </p>
+<div class="firma">René Charles Bellanger</div>
+</div>
+</div>
+<a class="retour-galerie" href="../../../">← Retour à la galerie</a>
+<div class="navegacion">
+<span class="indicador">02 / 02</span>
+<button aria-label="Page précédente" class="btn-flecha" onclick="cambiarPagina(1)">←</button>
+</div>
+</section>
+</div>
+<div id="visor-imagen" onclick="cerrarImagen()">
+<button aria-label="Fermer l'image" class="btn-cerrar" onclick="event.stopPropagation(); cerrarImagen();" type="button">×</button>
+<img alt="Œuvre agrandie" id="imagen-ampliada" onclick="event.stopPropagation()" src=""/>
+</div>
+<script>
+function cambiarPagina(numero) {
+    document.getElementById("hoja1").style.display =
+        numero === 1 ? "flex" : "none";
+    document.getElementById("hoja2").style.display =
+        numero === 2 ? "flex" : "none";
+}
+
+function ouvrirImage(event, ruta) {
+    event.preventDefault();
+    document.getElementById("imagen-ampliada").src = ruta;
+    document.getElementById("visor-imagen").classList.add("activo");
+}
+
+function cerrarImagen() {
+    document.getElementById("visor-imagen").classList.remove("activo");
+    document.getElementById("imagen-ampliada").src = "";
+}
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") cerrarImagen();
+});
+const track=document.querySelector('.photo-track'), dots=[...document.querySelectorAll('.photo-dots button')], prev=document.querySelector('.photo-arrow.prev'), next=document.querySelector('.photo-arrow.next');
+let photoIndex=0;
+function syncPhotos(){photoIndex=Math.max(0,Math.min(dots.length-1,Math.round(track.scrollLeft/(track.clientWidth||1))));dots.forEach((b,i)=>b.setAttribute('aria-current',String(i===photoIndex)));prev.disabled=photoIndex===0;next.disabled=photoIndex===dots.length-1;document.querySelector('.photo-count').textContent=(photoIndex+1)+' / '+dots.length;}
+function goPhoto(i){track.scrollTo({left:Math.max(0,Math.min(dots.length-1,i))*track.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+prev.onclick=()=>goPhoto(photoIndex-1);next.onclick=()=>goPhoto(photoIndex+1);dots.forEach((b,i)=>b.onclick=()=>goPhoto(i));track.addEventListener('scroll',syncPhotos,{passive:true});track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();goPhoto(photoIndex+(e.key==='ArrowRight'?1:-1));}});syncPhotos();
+
+</script>
+<script>document.querySelectorAll('img[src]').forEach(img=>{const original=img.getAttribute('src');if(!original||! /\.(jpg|jpeg|png|webp)$/i.test(original))return;const stem=original.replace(/\.[^.]+$/,'');const candidates=['jpg','jpeg','JPG','JPEG','png','PNG','webp','WEBP'].map(ext=>stem+'.'+ext).filter(p=>p!==original);let n=0;function retry(){if(n<candidates.length){img.src=candidates[n++];}else if(img.closest(".photo-slide")){const slide=img.closest(".photo-slide"),i=[...track.children].indexOf(slide);if(i<0)return;slide.remove();dots.splice(i,1)[0].remove();dots.forEach((b,j)=>{b.setAttribute("aria-label","Photo "+(j+1));b.onclick=()=>goPhoto(j);});if(!dots.length){track.closest(".photo-carousel").hidden=true;}else{syncPhotos();}}}img.addEventListener('error',retry);if(img.complete&&!img.naturalWidth)retry();});</script></body>
+</html>
