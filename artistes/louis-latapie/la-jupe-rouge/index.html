@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>La jupe rouge (Femme dans un intérieur) — Louis Latapie — L’Art à Demeure</title>
+<title>La jupe rouge — Louis Latapie — L’Art à Demeure</title>
 
 <style>
   :root {
@@ -45,6 +46,7 @@
     position: relative;
     overflow: hidden;
     background-image: var(--imagen-principal);
+    background-color: #d8cbb4;
     background-size: cover;
     background-position: center;
     box-shadow: 0 30px 60px rgba(0,0,0,0.35);
@@ -57,7 +59,11 @@
     height: 85%;
     top: 7.5%;
     left: 12.5%;
-    background: linear-gradient(225deg, transparent 42px, var(--color-papel) 42px);
+    background: linear-gradient(
+      225deg,
+      transparent 42px,
+      var(--color-papel) 42px
+    );
     padding: 44px 30px 40px;
     display: flex;
     flex-direction: column;
@@ -77,7 +83,11 @@
     right: 0;
     width: 42px;
     height: 42px;
-    background: linear-gradient(225deg, transparent 50%, #fff 50%);
+    background: linear-gradient(
+      225deg,
+      transparent 50%,
+      #fff 50%
+    );
     box-shadow: -5px 5px 8px rgba(0,0,0,0.18);
     pointer-events: none;
     z-index: 5;
@@ -161,12 +171,29 @@
     margin-top: 4px;
   }
 
+  .titre-alternatif {
+    font-family: Baskerville, "Palatino Linotype", Georgia, serif;
+    font-style: italic;
+    font-size: 1rem;
+    margin: 5px 0 8px;
+  }
+
   .bio-artista {
     font-size: 0.92rem;
     line-height: 1.65;
     color: #34332f;
     text-align: left;
     margin-bottom: 22px;
+  }
+
+  .bio-artista p {
+    margin-bottom: 10px;
+  }
+
+  .bio-artista h3 {
+    font-size: 0.94rem;
+    font-weight: 600;
+    margin: 14px 0 6px;
   }
 
   .subtitulo-obras {
@@ -180,80 +207,89 @@
     margin-bottom: 15px;
   }
 
-  .galeria-obras {
+  .fiche-technique {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
+    grid-template-columns: minmax(0,1fr) minmax(0,1.65fr);
+    font-size: 0.87rem;
+    line-height: 1.55;
+    margin: 0 0 20px;
+  }
+
+  .fiche-technique dt,
+  .fiche-technique dd {
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+    padding: 7px 0;
+  }
+
+  .fiche-technique dt {
+    font-weight: 600;
+    padding-right: 10px;
+    color: var(--texto-muted);
+  }
+
+  .fiche-technique dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .gallery-main {
+    display: block;
     width: 100%;
+    padding: 0;
+    border: 1px solid rgba(80,70,55,0.2);
+    background: #dad7d2;
+    cursor: zoom-in;
   }
 
-  .tarjeta-cuadro {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    text-decoration: none;
-    color: inherit;
-    background: linear-gradient(145deg, #f2f1ef, #e2e0dc);
-    border-top: 1.5px solid rgba(255, 255, 255, 0.95);
-    border-left: 1.5px solid rgba(255, 255, 255, 0.85);
-    border-right: 1.5px solid rgba(0, 0, 0, 0.16);
-    border-bottom: 2px solid rgba(0, 0, 0, 0.22);
-    border-radius: 6px;
-    padding: 7px 7px 0 7px;
-    box-shadow:
-      4px 5px 10px rgba(0, 0, 0, 0.18),
-      -2px -2px 6px rgba(255, 255, 255, 0.75);
-    transition:
-      transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1),
-      box-shadow 0.14s ease,
-      background 0.14s ease,
-      border-color 0.14s ease;
-    user-select: none;
-    cursor: pointer;
+  .gallery-main img {
+    display: block;
+    max-height: 430px;
+    width: 100%;
+    object-fit: contain;
   }
 
-  .tarjeta-cuadro::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 5px;
-    pointer-events: none;
-    box-shadow: inset 0 0 0 rgba(0,0,0,0);
-    transition: box-shadow 0.14s ease, background-color 0.14s ease;
-    z-index: 4;
+  .gallery-main:has(img[hidden]) {
+    min-height: 180px;
   }
 
-  .tarjeta-cuadro:hover,
-  .tarjeta-cuadro:active,
-  .tarjeta-cuadro.tocado {
-    background: linear-gradient(145deg, #d5d3ce, #e4e2de);
-    border-top: 1.5px solid rgba(0, 0, 0, 0.24);
-    border-left: 1.5px solid rgba(0, 0, 0, 0.20);
-    border-right: 1.5px solid rgba(255, 255, 255, 0.75);
-    border-bottom: 1.5px solid rgba(255, 255, 255, 0.85);
-    transform: translateY(3px) scale(0.982);
-    box-shadow:
-      0 1px 1px rgba(255, 255, 255, 0.5),
-      inset 4px 5px 10px rgba(0, 0, 0, 0.28),
-      inset -3px -3px 7px rgba(255, 255, 255, 0.65);
+  .gallery-main:has(img[hidden])::after {
+    content: "Photographie à venir";
+    color: var(--texto-muted);
   }
 
-  .tarjeta-cuadro:hover::after,
-  .tarjeta-cuadro:active::after,
-  .tarjeta-cuadro.tocado::after {
-    background-color: rgba(0, 0, 0, 0.04);
-    box-shadow:
-      inset 4px 5px 12px rgba(0, 0, 0, 0.30),
-      inset -2px -2px 5px rgba(255, 255, 255, 0.45);
+  .photo-caption {
+    font-size: 0.78rem;
+    color: var(--texto-muted);
+    text-align: center;
+    margin-top: 8px;
+  }
+
+  .photos-detail {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 9px;
+    margin: 14px 0;
+  }
+
+  .photos-detail button {
+    padding: 0;
+    border: 1px solid rgba(80,70,55,0.24);
+    background: transparent;
+    cursor: zoom-in;
+    transition: transform 0.15s ease;
+  }
+
+  .photos-detail button:hover {
+    transform: scale(0.97);
   }
 
   .marco-cuadro {
     width: 100%;
-    height: 170px;
+    height: 98px;
     background: #dad7d2;
     border-radius: 3px;
-    border: 1px solid rgba(0, 0, 0, 0.14);
-    box-shadow: inset 1px 1px 4px rgba(0, 0, 0, 0.18);
+    border: 1px solid rgba(0,0,0,0.14);
+    box-shadow: inset 1px 1px 4px rgba(0,0,0,0.18);
     overflow: hidden;
     display: flex;
     align-items: center;
@@ -264,39 +300,100 @@
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
     object-position: center;
-    transition: transform 0.16s ease, filter 0.16s ease;
   }
 
-  .tarjeta-cuadro:hover .marco-cuadro img,
-  .tarjeta-cuadro:active .marco-cuadro img,
-  .tarjeta-cuadro.tocado .marco-cuadro img {
-    transform: scale(0.975);
-    filter: brightness(0.93) contrast(1.03);
-  }
-
-  .info-cuadro {
-    padding: 10px 6px 12px;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-  }
-
-  .info-cuadro strong {
-    font-family: Baskerville, "Palatino Linotype", Georgia, serif;
-    font-style: italic;
-    font-size: 0.96rem;
-    font-weight: 400;
-    color: #26251f;
-  }
-
-  .info-cuadro span {
-    font-size: 0.68rem;
-    letter-spacing: 0.8px;
-    text-transform: uppercase;
+  .marco-cuadro:has(img[hidden])::after {
+    content: "Photographie à venir";
     color: var(--texto-muted);
+    font-size: 0.76rem;
+    padding: 10px;
+    text-align: center;
+  }
+
+  .provenance {
+    margin-top: 22px;
+  }
+
+  .provenance .bio-artista {
+    margin-bottom: 16px;
+  }
+
+  .presentation-oeuvre {
+    margin-top: 22px;
+  }
+
+  .sources {
+    font-size: 0.78rem;
+    line-height: 1.8;
+    color: var(--texto-muted);
+    margin-top: 18px;
+  }
+
+  .sources a {
+    color: inherit;
+    overflow-wrap: anywhere;
+  }
+
+  #photoViewer {
+    border: 0;
+    background: #222;
+    color: white;
+    padding: 14px;
+    margin: auto;
+    max-width: 94vw;
+    max-height: 94vh;
+  }
+
+  #photoViewer::backdrop {
+    background: rgba(0,0,0,0.85);
+  }
+
+  #photoViewer img {
+    display: block;
+    max-width: 86vw;
+    max-height: 76vh;
+    object-fit: contain;
+    margin: auto;
+  }
+
+  #photoViewer figure {
+    margin: 0;
+  }
+
+  #photoViewer figcaption {
+    text-align: center;
+    padding: 10px;
+    font-size: 0.84rem;
+  }
+
+  #photoViewer button {
+    display: block;
+    margin: 0 0 8px auto;
+    padding: 6px 12px;
+    cursor: pointer;
+  }
+
+  .viewer-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  #photoViewer .viewer-nav button {
+    margin: 0;
+    color: #222;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  :focus-visible {
+    outline: 2px solid #96543c;
+    outline-offset: 3px;
   }
 
   @media (max-width: 600px) {
@@ -325,109 +422,476 @@
       font-size: 1.25rem;
     }
 
-    .galeria-obras {
-      gap: 12px;
+    .photos-detail .marco-cuadro {
+      height: 75px;
     }
 
-    .marco-cuadro {
-      height: 140px;
-    }
-  }
-
-  @media (max-width: 360px) {
-    .galeria-obras {
-      grid-template-columns: 1fr;
+    .gallery-main img {
+      max-height: 320px;
     }
   }
-  .bio-artista h3 { font-size: .94rem; font-weight: 600; margin: 14px 0 6px; }
-  .bio-artista p { margin-bottom: 10px; }
-  .sources { font-size: .78rem; color: var(--texto-muted); }
-  .sources summary { cursor: pointer; }
-  .sources a { color: inherit; overflow-wrap: anywhere; }
-  .documentaire { margin-top: 24px; }
-  .photo-documentaire { font: inherit; width: 100%; min-width: 0; }
-  .photo-documentaire .marco-cuadro img { object-fit: contain; }
-  #photoViewer { border: 0; background: #222; color: white; padding: 14px; margin: auto; max-width: 94vw; max-height: 94vh; }
-  #photoViewer::backdrop { background: rgba(0,0,0,.85); }
-  #photoViewer img { display: block; max-width: 86vw; max-height: 76vh; object-fit: contain; margin: auto; }
-  #photoViewer figcaption { text-align: center; padding: 10px; }
-  #photoViewer button { display: block; margin: 0 0 8px auto; padding: 6px 12px; cursor: pointer; }
-
-.note-documentaire { font-size: .88rem !important; line-height: 1.65; color: #55514a; margin: 10px 0 14px; }
-.mention-documentaire { font-size: .76rem !important; line-height: 1.55; color: #66635d !important; font-style: italic; border-top: 1px solid rgba(0,0,0,.13); padding-top: 10px; margin: 14px 0 18px; }
-
-.lienzo-a4{background-color:#d8cbb4}
-.marco-cuadro img{object-fit:contain}
-.marco-cuadro:has(img[hidden])::after{content:"Photographie à venir";color:var(--texto-muted);font-size:.76rem;padding:10px;text-align:center}
-.tarjeta-cuadro{font:inherit;width:100%;min-width:0}
-.document-card{min-width:0;display:flex;flex-direction:column;gap:6px}
-.document-card .tarjeta-cuadro{flex:1}
-.document-card .info-cuadro span{text-transform:none;letter-spacing:0;font-size:.74rem;line-height:1.45}
-.doc-source{font-size:.73rem;color:#585349;text-decoration:underline;text-align:center;overflow-wrap:anywhere;padding:4px}
-.own-card{display:block;width:100%;max-width:330px;margin:0 auto 15px}
-.own-card .marco-cuadro{height:250px}
-.gallery-main{display:block;width:100%;padding:0;border:1px solid rgba(80,70,55,.2);background:#dad7d2;cursor:zoom-in}
-.gallery-main img{display:block;max-height:430px;width:100%;object-fit:contain}
-.gallery-main:has(img[hidden]){min-height:180px}
-.gallery-main:has(img[hidden])::after{content:"Photographie à venir";color:var(--texto-muted)}
-.photos-detail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0}
-.photos-detail .marco-cuadro{height:98px}
-.photos-detail button{padding:0;border:1px solid rgba(80,70,55,.24);background:transparent;cursor:zoom-in}
-.viewer-nav{display:flex;align-items:center;justify-content:center;gap:12px}
-#photoViewer .viewer-nav button{margin:0;color:#222}
-#photoViewer figure{margin:0}
-#photoViewer figcaption{font-size:.84rem}
-.photo-caption{font-size:.78rem;color:var(--texto-muted);text-align:center;margin-top:8px}
-[hidden]{display:none!important}
-:focus-visible{outline:2px solid #96543c;outline-offset:3px}
-@media(max-width:600px){.own-card .marco-cuadro{height:200px}.photos-detail .marco-cuadro{height:75px}.gallery-main img{max-height:320px}}
-.fiche-technique{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);font-size:.87rem;line-height:1.55;margin:0 0 20px}
-.fiche-technique dt,.fiche-technique dd{border-bottom:1px solid rgba(0,0,0,.1);padding:7px 0}
-.fiche-technique dt{font-weight:600;padding-right:10px;color:var(--texto-muted)}
-.fiche-technique dd{margin:0;overflow-wrap:anywhere}
-.titre-alternatif{font-family:Baskerville,"Palatino Linotype",Georgia,serif;font-style:italic;font-size:1rem;margin:5px 0 8px}
-.provenance{margin-top:22px}
-.provenance .bio-artista{margin-bottom:16px}
-.attribution-note{border-left:2px solid #9a8061;padding:2px 0 2px 12px;color:#55514a}
 </style>
 </head>
+
 <body>
-<div class="lienzo-a4"><section class="hoja"><div class="contenido-scroll">
-<div class="barra-retorno"><a href="../index.html" class="btn-volver">← Louis Latapie</a></div>
-<div class="encabezado-marca"><a href="../../../index.html"><img src="../../../assets/logo.png" alt="L’Art à Demeure" class="logo-proyecto"></a></div>
-<div class="cabecera-artista"><h1>La jupe rouge</h1><p class="titre-alternatif">Femme dans un intérieur</p><div class="fechas">Louis Latapie (1891–1972)</div></div>
-<h2 class="subtitulo-obras">Fiche de l’œuvre</h2>
-<dl class="fiche-technique">
-<dt>Artiste</dt><dd>Louis Latapie (1891–1972)</dd>
-<dt>Technique</dt><dd>Pastel sur papier</dd>
-<dt>Dimensions</dt><dd>56,5 × 43 cm à vue</dd>
-<dt>Signature</dt><dd>En bas à droite, selon la description de vente</dd>
-<dt>Datation</dt><dd>Non daté</dd>
-<dt>Collection</dt><dd>L’Art à Demeure</dd>
-</dl><button type="button" data-photo class="gallery-main" aria-label="Agrandir la photographie principale"><img src="./cuadro.jpg" alt="La jupe rouge — pastel sur papier"></button><p class="photo-caption">Cliquez sur une photographie pour l’agrandir.</p><div class="photos-detail"><button type="button" data-photo aria-label="Agrandir la photographie 2"><div class="marco-cuadro"><img src="./cuadro%201.jpg" alt="Vue complémentaire 1 — œuvre de la collection"></div></button><button type="button" data-photo aria-label="Agrandir la photographie 3"><div class="marco-cuadro"><img src="./cuadro%202.jpg" alt="Vue complémentaire 2 — œuvre de la collection"></div></button><button type="button" data-photo aria-label="Agrandir la photographie 4"><div class="marco-cuadro"><img src="./cuadro%203.jpg" alt="Vue complémentaire 3 — œuvre de la collection"></div></button><button type="button" data-photo aria-label="Agrandir la photographie 5"><div class="marco-cuadro"><img src="./cuadro%204.jpg" alt="Vue complémentaire 4 — œuvre de la collection"></div></button><button type="button" data-photo aria-label="Agrandir la photographie 6"><div class="marco-cuadro"><img src="./cuadro%205.jpg" alt="Vue complémentaire 5 — œuvre de la collection"></div></button><button type="button" data-photo aria-label="Agrandir la photographie 7"><div class="marco-cuadro"><img src="./cuadro%206.jpg" alt="Revers de l’encadrement — annotations et étiquettes"></div></button></div>
-<section class="provenance">
-<h2 class="subtitulo-obras">Provenance et documentation</h2>
-<div class="bio-artista">
-<p>Le titre <em>La jupe rouge</em> figure sur une annotation manuscrite conservée au revers de l’encadrement.</p>
-<h3>Provenance</h3>
-<p>Vente Conan, 22 janvier 2006, lot n° 26, selon les inscriptions au revers.<br>Ancienne collection particulière.<br>Vente Berthier Enchères, Lyon, 19 novembre 2026, lot n° 66, sous le titre <em>Femme dans un intérieur</em>.<br>Collection privée — L’Art à Demeure.</p>
-<h3>Documentation et inscriptions au revers</h3>
-<p>Étiquette relative à la préparation du catalogue raisonné de Louis Latapie par Laure Latapie. Inscriptions manuscrites mentionnant le nom de l’artiste, ses dates (1891–1972), le titre <em>La jupe rouge</em> et les références de la vente du 22 janvier 2006. Présence des étiquettes numérotées 8107 et 26.</p>
-<p>Ces éléments documentent une partie de l’historique de l’œuvre et de sa circulation sur le marché de l’art. L’étiquette ne constitue pas une confirmation de son inscription au catalogue raisonné.</p>
-<p class="sources"><a href="https://drouot.com/fr/l/35787487-louis-latapie-1891-1972-femme-dans-un-interieur-pastel-sur" target="_blank" rel="noopener noreferrer">Notice de vente — Drouot, lot n° 66</a><br><a href="https://www.centrepompidou.fr/fr/ressources/personne/cL9K4Kk" target="_blank" rel="noopener noreferrer">Notice biographique — Centre Pompidou</a></p>
-</div></section>
-</div></section></div>
-<dialog id="photoViewer" aria-label="Photographie agrandie"><button type="button" class="viewer-close" aria-label="Fermer">Fermer ×</button><figure><img alt=""><figcaption></figcaption></figure><div class="viewer-nav"><button type="button" class="prev" aria-label="Image précédente">←</button><span class="viewer-count"></span><button type="button" class="next" aria-label="Image suivante">→</button></div></dialog>
+
+<div class="lienzo-a4">
+  <section class="hoja">
+    <div class="contenido-scroll">
+
+      <div class="barra-retorno">
+        <a href="../index.html" class="btn-volver">
+          ← Louis Latapie
+        </a>
+      </div>
+
+      <div class="encabezado-marca">
+        <a href="../../../index.html">
+          <img
+            src="../../../assets/logo.png"
+            alt="L’Art à Demeure"
+            class="logo-proyecto"
+          >
+        </a>
+      </div>
+
+      <div class="cabecera-artista">
+        <h1>La jupe rouge</h1>
+        <p class="titre-alternatif">
+          Femme dans un intérieur
+        </p>
+        <div class="fechas">
+          Louis Latapie (1891–1972)
+        </div>
+      </div>
+
+      <h2 class="subtitulo-obras">
+        Fiche de l’œuvre
+      </h2>
+
+      <dl class="fiche-technique">
+
+        <dt>Artiste</dt>
+        <dd>Louis Latapie (1891–1972)</dd>
+
+        <dt>Technique</dt>
+        <dd>Pastel sur papier</dd>
+
+        <dt>Dimensions</dt>
+        <dd>56,5 × 43 cm à vue</dd>
+
+        <dt>Signature</dt>
+        <dd>En bas à droite</dd>
+
+        <dt>Datation</dt>
+        <dd>Non daté</dd>
+
+        <dt>Référence au revers</dt>
+        <dd>8107</dd>
+
+        <dt>Collection</dt>
+        <dd>L’Art à Demeure</dd>
+
+      </dl>
+
+      <!-- PHOTOGRAPHIE PRINCIPALE -->
+
+      <button
+        type="button"
+        data-photo
+        class="gallery-main"
+        aria-label="Agrandir la photographie principale"
+      >
+        <img
+          src="./cuadro.jpg"
+          alt="La jupe rouge — Louis Latapie"
+        >
+      </button>
+
+      <p class="photo-caption">
+        Cliquez sur une photographie pour l’agrandir.
+      </p>
+
+      <!-- PHOTOGRAPHIES COMPLÉMENTAIRES -->
+
+      <div class="photos-detail">
+
+        <button
+          type="button"
+          data-photo
+          aria-label="Agrandir la photographie 2"
+        >
+          <div class="marco-cuadro">
+            <img
+              src="./cuadro%201.jpg"
+              alt="La jupe rouge — Vue complémentaire 1"
+            >
+          </div>
+        </button>
+
+        <button
+          type="button"
+          data-photo
+          aria-label="Agrandir la photographie 3"
+        >
+          <div class="marco-cuadro">
+            <img
+              src="./cuadro%202.jpg"
+              alt="La jupe rouge — Vue complémentaire 2"
+            >
+          </div>
+        </button>
+
+        <button
+          type="button"
+          data-photo
+          aria-label="Agrandir la photographie 4"
+        >
+          <div class="marco-cuadro">
+            <img
+              src="./cuadro%203.jpg"
+              alt="La jupe rouge — Vue complémentaire 3"
+            >
+          </div>
+        </button>
+
+        <button
+          type="button"
+          data-photo
+          aria-label="Agrandir la photographie 5"
+        >
+          <div class="marco-cuadro">
+            <img
+              src="./cuadro%204.jpg"
+              alt="La jupe rouge — Vue complémentaire 4"
+            >
+          </div>
+        </button>
+
+        <button
+          type="button"
+          data-photo
+          aria-label="Agrandir la photographie 6"
+        >
+          <div class="marco-cuadro">
+            <img
+              src="./cuadro%205.jpg"
+              alt="La jupe rouge — Vue complémentaire 5"
+            >
+          </div>
+        </button>
+
+        <button
+          type="button"
+          data-photo
+          aria-label="Agrandir la photographie 7"
+        >
+          <div class="marco-cuadro">
+            <img
+              src="./cuadro%206.jpg"
+              alt="Revers de l’encadrement — annotations et étiquettes"
+            >
+          </div>
+        </button>
+
+      </div>
+
+      <!-- PROVENANCE ET HISTORIQUE -->
+
+      <section class="provenance">
+
+        <h2 class="subtitulo-obras">
+          Provenance et historique de l’œuvre
+        </h2>
+
+        <div class="bio-artista">
+
+          <p>
+            Comme en témoignent les inscriptions et les
+            étiquettes conservées au revers, ce pastel porte
+            la référence n° 8107 ainsi qu’une étiquette
+            relative au travail de recensement des œuvres
+            entrepris par Laure Latapie, fille de l’artiste
+            et responsable de l’élaboration de son catalogue
+            raisonné.
+          </p>
+
+          <p>
+            L’œuvre a rejoint une collection privée à la
+            suite de la vente Conan du 22 janvier 2006,
+            où elle figurait sous le numéro 26.
+          </p>
+
+        </div>
+
+      </section>
+
+      <!-- PRÉSENTATION ARTISTIQUE -->
+
+      <section class="presentation-oeuvre">
+
+        <h2 class="subtitulo-obras">
+          À propos de l’œuvre
+        </h2>
+
+        <div class="bio-artista">
+
+          <p>
+            <em>La jupe rouge</em> représente une figure
+            féminine dans un intérieur, un sujet
+            particulièrement présent dans l’univers
+            pictural de Louis Latapie.
+          </p>
+
+          <p>
+            La composition s’inscrit dans les recherches
+            plastiques de l’artiste autour de la figure
+            humaine, de la simplification des formes et
+            de la couleur. La jupe rouge occupe une place
+            centrale dans la composition et participe à
+            son équilibre chromatique.
+          </p>
+
+          <p>
+            Le choix du pastel sur papier apporte à
+            l’ensemble une dimension intime et une
+            sensibilité particulière, caractéristiques
+            de cette technique. Cette œuvre illustre la
+            rencontre entre la figuration et la liberté
+            plastique qui marque le parcours artistique
+            de Latapie.
+          </p>
+
+        </div>
+
+      </section>
+
+      <!-- SOURCES DOCUMENTAIRES -->
+
+      <div class="sources">
+
+        <a
+          href="https://drouot.com/fr/l/35787487-louis-latapie-1891-1972-femme-dans-un-interieur-pastel-sur"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Notice de vente — Drouot
+        </a>
+
+        <br>
+
+        <a
+          href="https://www.centrepompidou.fr/fr/ressources/personne/cL9K4Kk"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Louis Latapie — Centre Pompidou
+        </a>
+
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<!-- VISIONNEUSE PHOTOGRAPHIQUE -->
+
+<dialog
+  id="photoViewer"
+  aria-label="Photographie agrandie"
+>
+
+  <button type="button" class="viewer-close">
+    Fermer ×
+  </button>
+
+  <figure>
+    <img alt="">
+    <figcaption></figcaption>
+  </figure>
+
+  <div class="viewer-nav">
+
+    <button
+      type="button"
+      class="prev"
+      aria-label="Image précédente"
+    >
+      ←
+    </button>
+
+    <span class="viewer-count"></span>
+
+    <button
+      type="button"
+      class="next"
+      aria-label="Image suivante"
+    >
+      →
+    </button>
+
+  </div>
+
+</dialog>
+
 <script>
-const viewer=document.getElementById('photoViewer');
-let items=[], current=0;
-function displayPhoto(){const i=items[current].querySelector('img');viewer.querySelector('img').src=i.currentSrc||i.src;viewer.querySelector('img').alt=i.alt;viewer.querySelector('figcaption').textContent=i.alt;viewer.querySelector('.viewer-count').textContent=(current+1)+' / '+items.length;viewer.querySelector('.prev').disabled=current===0;viewer.querySelector('.next').disabled=current===items.length-1}
-function ouvrirPhoto(button){if(button.querySelector('img').hidden)return;items=Array.from(document.querySelectorAll('[data-photo]')).filter(b=>!b.querySelector('img').hidden);current=items.indexOf(button);if(current<0)return;displayPhoto();viewer.showModal()}
-function step(n){if(current+n>=0&&current+n<items.length){current+=n;displayPhoto()}}
-document.querySelectorAll('[data-photo]').forEach(b=>b.addEventListener('click',()=>ouvrirPhoto(b)));
-viewer.querySelector('.viewer-close').onclick=()=>viewer.close();
-viewer.querySelector('.prev').onclick=()=>step(-1);viewer.querySelector('.next').onclick=()=>step(1);
-viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close()});
-viewer.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}});
-document.querySelectorAll('img[src]').forEach(img=>{const original=img.getAttribute('src');if(!original||!/\.(jpg|jpeg|png|webp)$/i.test(original))return;const stem=original.replace(/\.[^.]+$/,'');const candidates=['jpg','jpeg','JPG','JPEG','png','PNG','webp','WEBP'].map(ext=>stem+'.'+ext).filter(p=>p!==original);let n=0;function retry(){if(n<candidates.length)img.src=candidates[n++];else{img.hidden=true;const b=img.closest('button[data-photo]');if(b)b.disabled=true}}img.addEventListener('error',retry);if(img.complete&&!img.naturalWidth)retry()});
-</script></body></html>
+
+const viewer = document.getElementById('photoViewer');
+
+let items = [];
+let current = 0;
+
+function displayPhoto() {
+
+  const i = items[current].querySelector('img');
+
+  viewer.querySelector('img').src =
+    i.currentSrc || i.src;
+
+  viewer.querySelector('img').alt = i.alt;
+
+  viewer.querySelector('figcaption').textContent =
+    i.alt;
+
+  viewer.querySelector('.viewer-count').textContent =
+    (current + 1) + ' / ' + items.length;
+
+  viewer.querySelector('.prev').disabled =
+    current === 0;
+
+  viewer.querySelector('.next').disabled =
+    current === items.length - 1;
+
+}
+
+function ouvrirPhoto(button) {
+
+  if (button.querySelector('img').hidden) return;
+
+  items = Array.from(
+    document.querySelectorAll('[data-photo]')
+  ).filter(
+    b => !b.querySelector('img').hidden
+  );
+
+  current = items.indexOf(button);
+
+  if (current < 0) return;
+
+  displayPhoto();
+
+  viewer.showModal();
+
+}
+
+function step(n) {
+
+  if (
+    current + n >= 0 &&
+    current + n < items.length
+  ) {
+
+    current += n;
+
+    displayPhoto();
+
+  }
+
+}
+
+document.querySelectorAll('[data-photo]').forEach(
+  b => b.addEventListener(
+    'click',
+    () => ouvrirPhoto(b)
+  )
+);
+
+viewer.querySelector('.viewer-close').onclick =
+  () => viewer.close();
+
+viewer.querySelector('.prev').onclick =
+  () => step(-1);
+
+viewer.querySelector('.next').onclick =
+  () => step(1);
+
+viewer.addEventListener('click', e => {
+
+  if (e.target === viewer) viewer.close();
+
+});
+
+viewer.addEventListener('keydown', e => {
+
+  if (
+    e.key === 'ArrowLeft' ||
+    e.key === 'ArrowRight'
+  ) {
+
+    e.preventDefault();
+
+    step(e.key === 'ArrowLeft' ? -1 : 1);
+
+  }
+
+});
+
+// Recherche automatique des extensions d’images.
+
+document.querySelectorAll('img[src]').forEach(img => {
+
+  const original = img.getAttribute('src');
+
+  if (
+    !original ||
+    !/\.(jpg|jpeg|png|webp)$/i.test(original)
+  ) return;
+
+  const stem = original.replace(/\.[^.]+$/, '');
+
+  const candidates = [
+    'jpg',
+    'jpeg',
+    'JPG',
+    'JPEG',
+    'png',
+    'PNG',
+    'webp',
+    'WEBP'
+  ].map(
+    ext => stem + '.' + ext
+  ).filter(
+    p => p !== original
+  );
+
+  let n = 0;
+
+  function retry() {
+
+    if (n < candidates.length) {
+
+      img.src = candidates[n++];
+
+    } else {
+
+      img.hidden = true;
+
+      const b = img.closest('button[data-photo]');
+
+      if (b) b.disabled = true;
+
+    }
+
+  }
+
+  img.addEventListener('error', retry);
+
+  if (img.complete && !img.naturalWidth) retry();
+
+});
+
+</script>
+
+</body>
+</html>
+
